@@ -1,21 +1,137 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
-
 :root {
-  --primary-color: #000;
-  --secondary-color: #fff;
+  --bg: #0c0c0c;
+  --dot: #2a2a2a;
+  --tile: #141414;
+  --line: #262626;
+  --paper: #f4f4f1;
+  --text: #f2f2f2;
+  --muted: #8c8c8c;
+  --blue: #4c8dff;
+  --green: #2fd479;
+  --pink: #ff5ca8;
+  --orange: #ff9a3c;
+  --note: #ffd84d;
+  --sans: "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
 }
 
-html,
 body {
   margin: 0;
-  padding: 0;
-  height: 100%;
-  background-color: var(--primary-color);
-  color: var(--secondary-color);
-  font-family: "Inter", sans-serif;
-  overflow-x: hidden; /* Prevent horizontal scrolling */
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  min-height: 100vh; /* Use min-height instead of height */
+/* Cursors and selection boxes are created by cursors.ts, outside Angular's style scoping.
+   Absolute, in page coordinates, so they scroll with the page. */
+.cursor,
+.sel,
+.ghost,
+.marquee,
+.menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.marquee {
+  z-index: 20;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  outline: 1px solid var(--c);
+  opacity: 0;
+}
+
+/* right-click menu */
+.menu {
+  z-index: 20;
+  width: 180px;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: #1e1e1e;
+  box-shadow: 0 0 0 1px #333, 0 8px 24px rgb(0 0 0 / 0.5);
+  font: 12px/1 var(--sans);
+  opacity: 0;
+}
+
+.menu div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+
+.menu kbd {
+  color: var(--muted);
+  font: inherit;
+}
+
+.menu .on,
+.menu .on kbd {
+  background: var(--c);
+  color: #0c0c0c;
+}
+
+/* stands in for a frame while a cursor resizes it */
+.ghost {
+  z-index: 19;
+  box-sizing: border-box;
+  opacity: 0;
+}
+
+.cursor {
+  z-index: 21;
+}
+
+.cursor svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
+}
+
+.cursor span {
+  position: absolute;
+  left: 14px;
+  top: 18px;
+  padding: 3px 7px;
+  border-radius: 3px 8px 8px 8px;
+  background: var(--c);
+  color: #0c0c0c;
+  font: 600 12px/1.2 var(--sans);
+  white-space: nowrap;
+}
+
+.sel {
+  z-index: 20;
+  outline: 1.5px solid var(--c);
+  opacity: 0;
+}
+
+.sel i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  outline: 1.5px solid var(--c);
+}
+
+.sel i:nth-child(1) { left: -4px; top: -4px; }
+.sel i:nth-child(2) { right: -4px; top: -4px; }
+.sel i:nth-child(3) { left: -4px; bottom: -4px; }
+.sel i:nth-child(4) { right: -4px; bottom: -4px; }
+
+.sel b {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--c);
+  color: #0c0c0c;
+  font: 500 11px/1 var(--mono);
+  white-space: nowrap;
 }
